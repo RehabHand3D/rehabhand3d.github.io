@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RehabHand3D dataset capture, ground-truth visualizations and qualitative hand reconstruction results.">
+  <title>RehabHand3D: A Benchmark for Near-Field Hand Mesh Reconstruction in Rehabilitation</title>
+  <link rel="stylesheet" href="project.css">
+  <script defer src="project-config.js"></script>
+  <script defer src="media-index.js"></script>
+  <script defer src="project.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <h1 id="title">RehabHand3D: A Benchmark for Near-Field Hand Mesh Reconstruction in Rehabilitation</h1>
+    <p id="authors" hidden></p>
+    <p id="affiliations" hidden></p>
+    <p id="venue" hidden></p>
+    <nav class="resources" aria-label="Project resources" translate="no">
+      <a data-key="paper" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 1h10v7h6v15H4V1zm12 0 5 5h-5V1zM7 18.5l1 1c1.6-1.2 2.9-2.9 3.9-4.9 1.4.8 3.1 1.2 5.1 1.2v-1.5c-1.8 0-3.3-.4-4.5-1.1.5-1.5.8-3 .8-4.2h-1.5c0 1.1-.2 2.2-.6 3.4l-1-.9-1 1.1 1.4 1.2c-.9 1.9-2.1 3.5-3.6 4.7z"/></svg>Paper</a>
+      <a data-key="code" role="link" aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.67 7.67 0 018 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
+      <a data-key="datasets" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5 M4 12c0 4 16 4 16 0"/></svg>RehabHand3D Datasets</a>
+    </nav>
+  </header>
+  <main>
+    <div class="dataset-media" aria-label="RehabHand3D dataset" role="group">
+      <img class="diagram" src="figure/数据集采集工作和gt展示.png" alt="Two views of the capture setup, rehabilitation motions, and corresponding ground-truth hand meshes">
+      <div id="ground-truth"><video autoplay muted playsinline controls loop preload="auto" aria-label="RehabHand3D ground-truth sequences" poster="figure/ground-truth-preview.jpg" src="video/rehabhand3d-ground-truth-web.mp4#t=4"></video></div>
+    </div>
+    <section class="prose"><h2>Abstract</h2><p id="abstract"></p></section>
+    <section>
+      <h2>Overview</h2><p id="overview" class="intro"></p>
+      <img id="framework" class="diagram" src="figure/方法框架.png" alt="LoopHand architecture: a shared transformer predicts an initial hand, followed by geometry-guided refinement">
+    </section>
+    <section id="demo">
+      <h2>Qualitative Visualization</h2>
+      <div id="gallery-groups" class="gallery-groups" role="group" aria-label="Result categories"></div>
+      <video id="gallery-player" controls playsinline loop muted preload="none" aria-label="RehabHand3D test sequence 01" poster="video/gallery/test-01.jpg" src="video/gallery/test-01.mp4"></video>
+      <div id="gallery-strip" class="gallery-strip" role="group" aria-label="Choose a sequence"></div>
+    </section>
+    <section><h2>Qualitative Comparison</h2>
+      <p class="comparison-intro">LoopHand is competitive with state-of-the-art methods on DexYCB and HO3Dv3. The figure below compares hand meshes reconstructed by LoopHand, HaMeR, and WiLoR against ground truth on RehabHand3D.</p>
+      <a class="comparison-zoom" href="figure/qualitative-comparison-hd.png" aria-label="Open the full-resolution comparison of LoopHand, HaMeR, and WiLoR">
+        <img class="diagram" src="figure/qualitative-comparison-hd.png" width="2305" height="1851" loading="lazy" alt="Ground-truth and reconstructed hand meshes on RehabHand3D, with finger poses highlighted in blue">
+      </a>
+    </section>
+  </main>
+  <footer>
+    <p>The first two cross-dataset videos use <a href="https://arctic.is.tue.mpg.de/">ARCTIC</a>, a dataset of two-handed manipulation of articulated objects. The next two use <a href="https://oakink.net/">OakInk</a>, a dataset of hand–object interactions.</p>
+    <p>The source code of this website is borrowed from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.</p>
+  </footer>
+</body>
+</html>
